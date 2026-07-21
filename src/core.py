@@ -11,10 +11,6 @@ def get_bit_stream(src):
     
     return stream
 
-print("STEGNOS")
-print("[E]ncrypt - [D]ecrypt - [Q]uit")
-choice = input("> ").upper()
-
 if choice == "E":
     secret = str(input("Enter the secret: "))
     img = Image.open(sys.argv[1]).convert('RGB')
