@@ -14,3 +14,9 @@ def get_random_numbers(n, seed, limit=100):
         x = new_recursion(x, limit)
 
     return arr
+
+seed = int(input("Seed: "))
+n = int(input("n: "))
+limit = int(input("limit: "))
+
+print(get_random_numbers(n, seed, limit))

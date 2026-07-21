@@ -13,7 +13,7 @@ def main():
 
     #decrypt
     if args.output == None:
-        core.decrypt(args.input)
+        core.decrypt(args.input, args.mode)
     #encrypt (LSB)
     elif args.mode == "LSB":
         core.encrypt(args.input, args.output, args.mode)
