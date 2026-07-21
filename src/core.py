@@ -11,42 +11,44 @@ def get_bit_stream(src):
     
     return stream
 
-if choice == "E":
+def encrypt(input_path, output_path, mode):
     secret = str(input("Enter the secret: "))
-    img = Image.open(sys.argv[1]).convert('RGB')
-    WIDTH, HEIGHT = img.size
-
-    pixels = img.load()
-    stream = get_bit_stream(secret)
-    stream += (get_bit_stream("\x00"))
+    img = Image.open(input_path).convert('RGB')
     
-    x = 0
-    y = 0
-    c = 0
+    if mode == "LSB":
+        WIDTH, HEIGHT = img.size
 
-    for b in stream:
-        temp = list(pixels[x, y])
-        px_color = temp[c]
-        if get_LSB(px_color) != int(b):
-            if px_color == 0:
-                px_color = 1
-            else:
-                px_color -= 1
+        pixels = img.load()
+        stream = get_bit_stream(secret)
+        stream += (get_bit_stream("\x00"))
         
-        temp[c] = px_color
-        pixels[x, y] = tuple(temp)
-        
-        c += 1
-        if c > 2:
-            x += 1
-            c = 0
-        if x == WIDTH:
-            y += 1
-            x = 0
-    img.save(sys.argv[2])
+        x = 0
+        y = 0
+        c = 0
 
-elif choice == "D":
-    img = Image.open(sys.argv[1]).convert('RGB')
+        for b in stream:
+            temp = list(pixels[x, y])
+            px_color = temp[c]
+            if get_LSB(px_color) != int(b):
+                if px_color == 0:
+                    px_color = 1
+                else:
+                    px_color -= 1
+            
+            temp[c] = px_color
+            pixels[x, y] = tuple(temp)
+            
+            c += 1
+            if c > 2:
+                x += 1
+                c = 0
+            if x == WIDTH:
+                y += 1
+                x = 0
+        img.save(output_path)
+
+def decrypt(input_path):
+    img = Image.open(input_path).convert('RGB')
     WIDTH, HEIGHT = img.size
 
     pixels = img.load()
@@ -84,7 +86,3 @@ elif choice == "D":
             x = 0
     
     print(secret)
-        
-
-elif choice == "Q":
-    exit

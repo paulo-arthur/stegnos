@@ -1,4 +1,4 @@
-#import core
+import core
 import argparse
 
 def main():
@@ -11,10 +11,12 @@ def main():
     args = parser.parse_args()
     print(args.input, args.output, args.mode)
 
-    if args.mode == None:
-        pass
+    #decrypt
+    if args.output == None:
+        core.decrypt(args.input)
+    #encrypt (LSB)
     elif args.mode == "LSB":
-        pass
+        core.encrypt(args.input, args.output, args.mode)
 
 if __name__ == "__main__":
     main()
