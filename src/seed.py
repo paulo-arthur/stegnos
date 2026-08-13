@@ -9,14 +9,16 @@ def get_random_numbers(n, seed, limit=100):
         x = new_recursion(seed, limit)
 
     arr = []
-    for i in range(n):
-        arr.append(x)
+    i = 0
+    err = 0
+    while (i < n and err < n):
+
+        if x not in arr:
+            arr.append(x)
+            i += 1
+            err = 0
+        else:
+            err += 1
         x = new_recursion(x, limit)
 
     return arr
-
-seed = int(input("Seed: "))
-n = int(input("n: "))
-limit = int(input("limit: "))
-
-print(get_random_numbers(n, seed, limit))
