@@ -6,7 +6,7 @@ def main():
     parser.add_argument("-i", "--input", required=True)
     parser.add_argument("-o", "--output", default=None)
 
-    parser.add_argument("--mode", choices=["LSB", "seed"], default="LSB", help="Choose the cripto method")
+    parser.add_argument("--mode", choices=["continuous", "seed"], default="LSB", help="Choose the cripto method")
 
     args = parser.parse_args()
 

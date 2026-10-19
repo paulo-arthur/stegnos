@@ -13,8 +13,19 @@ def get_bit_stream(src):
         stream += list(f"{ord(c):08b}")
     return stream
 
-def encrypt(input_path, output_path, mode="LSB"):
-    secret = str(input("Enter the secret: "))
+def encrypt(input_path, output_path, mode="continuous"):
+    print("[1] - Raw text;\n[2] - File;")
+    secret_type = input("Choose the input type: ")
+
+    if secret_type == "1":
+        secret = input("Enter the secret: ")
+    elif secret_type == "2":
+        path = input("Enter the path: ")
+
+        with open(path, "rb") as f:
+            payload_in_bytes = f.read()
+            secret = payload_in_bytes.decode("latin-1")
+
     img = Image.open(input_path).convert('RGB')
     WIDTH, HEIGHT = img.size
     pixels = img.load()
@@ -23,9 +34,9 @@ def encrypt(input_path, output_path, mode="LSB"):
 
     # 48 bits para o tamanho total do payload em bits
     stream = list('{0:048b}'.format(len(payload))) + payload
-    print(stream)
+    print(len(stream), WIDTH*HEIGHT)
 
-    if len(stream) > WIDTH * HEIGHT * 3:
+    if len(stream) > WIDTH * HEIGHT:
         print("Error: The image is too small.")
         return
     
@@ -43,7 +54,7 @@ def encrypt(input_path, output_path, mode="LSB"):
             pixels[coords[i] % WIDTH, coords[i] // WIDTH] = tuple(temp)
             
 
-    elif mode == "LSB":
+    elif mode == "continuous":
         x, y, c = 0, 0, 0
 
         for b in stream:
@@ -101,7 +112,7 @@ def decrypt(input_path, mode="LSB"):
 
          
 
-    elif mode == "LSB":
+    elif mode == "continuous":
     # Extrai os 48 bits do Header
         header_bits = []
         for _ in range(48):
